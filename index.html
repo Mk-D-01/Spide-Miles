@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AARAMBH 4.0 | The Multiverse Tech Fest by Codev</title>
+  <meta name="description" content="Aarambh 4.0 is Codev's flagship Spider-Verse inspired tech fest. Take the Leap of Faith, explore 6 multiverse tracks, win ₹75,000+ prizes, and grab your official Spider-Pass!">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;600;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- QR Code library & Canvas export for Spider-Pass -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="spider-verse-body">
+
+  <!-- Comic Halftone Pattern Overlay -->
+  <div class="halftone-overlay" aria-hidden="true"></div>
+  <div class="spider-web-particles" id="spiderWebCanvas"></div>
+
+  <!-- Audio Theme Player Widget -->
+  <div class="audio-controller-badge" id="audioBadge" title="Spider-Verse Beats">
+    <audio id="themeAudio" loop preload="metadata">
+      <source src="assets/theme-audio.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <button class="audio-toggle-btn" id="audioToggleBtn" aria-label="Toggle Soundtrack">
+      <span class="music-wave">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </span>
+      <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+      <span class="audio-tag">WHAT'S UP DANGER</span>
+    </button>
+  </div>
+
+  <!-- ========================================================
+       1. LEAP OF FAITH INTRO EXPERIENCE (CINEMATIC OVERLAY)
+       ======================================================== -->
+  <div id="leapOfFaithOverlay" class="leap-overlay active">
+    <!-- City Silhouette / Dimensional Glitch Backdrop -->
+    <div class="leap-backdrop">
+      <div class="leap-city-silhouette"></div>
+      <div class="leap-glitch-grid"></div>
+    </div>
+
+    <!-- Video Element (User provided 4K Leap of Faith) -->
+    <div class="leap-video-wrapper" id="leapVideoWrapper">
+      <video id="leapVideo" playsinline preload="auto">
+        <source src="assets/leap-of-faith.mp4" type="video/mp4">
+      </video>
+      <div class="video-vignette"></div>
+      <div class="video-comic-lines"></div>
+    </div>
+
+    <!-- Screen 1: The Portal Prompt -->
+    <div class="leap-prompt-screen" id="leapPromptScreen">
+      <div class="spider-sense-sparks" id="spiderSenseSparks">
+        <span class="spark s1"></span>
+        <span class="spark s2"></span>
+        <span class="spark s3"></span>
+      </div>
+
+      <div class="leap-tag-badge">
+        <span class="codev-pill">CODEV PRESENTS</span>
+        <span class="fest-pill">AARAMBH 4.0</span>
+      </div>
+
+      <h1 class="leap-quote-heading">
+        <span class="sub-quote">"WHEN WILL I KNOW I'M READY?"</span>
+        <span class="main-quote glitch" data-text="YOU WON'T.">YOU WON'T.</span>
+        <span class="punch-quote">IT'S A LEAP OF FAITH.</span>
+      </h1>
+
+      <p class="leap-subtext">Step into the Multiverse Tech Festival. Experience the leap that started it all.</p>
+
+      <div class="leap-action-buttons">
+        <button class="btn-leap-main" id="btnTakeTheLeap">
+          <span class="btn-spider-icon">🕸️</span>
+          <span class="btn-text">TAKE THE LEAP</span>
+          <span class="btn-sound-hint"><i class="fa-solid fa-volume-high"></i> SOUND ON</span>
+          <div class="btn-glitch-layers"></div>
+        </button>
+
+        <button class="btn-leap-skip" id="btnSkipLeap">
+          <span>SKIP TO FEST // THWIP! ⚡</span>
+        </button>
+      </div>
+
+      <div class="leap-footnote">
+        <span><i class="fa-solid fa-headphones"></i> Best experienced with audio enabled</span>
+        <span>•</span>
+        <span>Miles Morales Earth-1610</span>
+      </div>
+    </div>
+
+    <!-- Screen 2: Cinema HUD during video playback -->
+    <div class="leap-cinema-hud" id="leapCinemaHud">
+      <div class="hud-top">
+        <div class="hud-title">
+          <span class="rec-dot"></span>
+          <span>LIVE // DIMENSION_1610 // AARAMBH_4.0</span>
+        </div>
+        <div class="hud-controls">
+          <button class="hud-btn" id="hudMuteBtn"><i class="fa-solid fa-volume-high"></i></button>
+          <button class="hud-btn hud-skip" id="hudSkipBtn">
+            <span>ENTER FESTIVAL</span> <i class="fa-solid fa-forward-step"></i>
+          </button>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div class="hud-quote-marquee">
+          <span>"CAN'T STOP ME NOW // WHAT'S UP DANGER // WITH GREAT POWER COMES GREAT CODE"</span>
+        </div>
+        <div class="hud-progress-bar">
+          <div class="hud-progress-fill" id="hudProgressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Flash Inverted Dive Transition (Triggered at climax) -->
+    <div class="leap-transition-flash" id="leapTransitionFlash">
+      <div class="dive-miles-silhouette"></div>
+      <h2 class="dive-title glitch" data-text="AARAMBH 4.0">AARAMBH 4.0</h2>
+      <span class="dive-sound-effect">THWIIIIP!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       2. MAIN NAVBAR
+       ======================================================== -->
+  <header class="spider-nav-header" id="mainNav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-spider-logo">
+          <span class="spider-logo-icon">🕷️</span>
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-title">AARAMBH <span class="version-tag">4.0</span></span>
+          <span class="brand-sub">BY CODEV</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#about" class="nav-link"><span class="hash">#</span>THE VERSE</a>
+        <a href="#tracks" class="nav-link"><span class="hash">#</span>SPIDER TRACKS</a>
+        <a href="#schedule" class="nav-link"><span class="hash">#</span>TIMELINE</a>
+        <a href="#prizes" class="nav-link"><span class="hash">#</span>BOUNTY</a>
+        <a href="#faq" class="nav-link"><span class="hash">#</span>INTEL</a>
+        <button class="nav-link btn-replay-intro" id="navReplayLeap">
+          <i class="fa-solid fa-play"></i> LEAP OF FAITH
+        </button>
+        <a href="#register" class="btn-nav-register">
+          <span>GET SPIDER-PASS</span>
+          <i class="fa-solid fa-ticket"></i>
+        </a>
+      </nav>
+
+      <div class="nav-mobile-actions">
+        <a href="#register" class="btn-mobile-quick-pass">
+          <i class="fa-solid fa-ticket"></i>
+        </a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       3. HERO SECTION
+       ======================================================== -->
+  <main>
+    <section class="hero-section" id="hero">
+      <div class="hero-background-art">
+        <div class="comic-bg-grid"></div>
+        <div class="spray-graffiti-tag">CODEV</div>
+        <div class="neon-spider-web"></div>
+      </div>
+
+      <div class="container hero-content-grid">
+        <div class="hero-text-column">
+          <div class="hero-status-pill">
+            <span class="pulse-indicator"></span>
+            <span class="pill-text">MULTIVERSE PORTAL IS NOW OPEN</span>
+            <span class="pill-date">OCTOBER 15-16, 2026</span>
+          </div>
+
+          <div class="hero-main-title-wrap">
+            <h1 class="hero-main-title glitch" data-text="AARAMBH 4.0">
+              AARAMBH <span class="accent-text">4.0</span>
+            </h1>
+            <div class="comic-sub-banner">
+              <span class="sticker-text">CODEV'S FLAGSHIP TECH FESTIVAL</span>
+            </div>
+          </div>
+
+          <p class="hero-tagline">
+            "With great power comes great code." Dive headfirst into 24 hours of non-stop hacking, competitive coding, machine learning breakthroughs, and cybersecurity warfare across the Multiverse.
+          </p>
+
+          <!-- Countdown Timer -->
+          <div class="comic-countdown-box" id="countdownBox">
+            <div class="countdown-label">
+              <i class="fa-solid fa-clock"></i> PORTAL OPENS IN:
+            </div>
+            <div class="countdown-digits">
+              <div class="digit-card">
+                <span class="digit-value" id="daysVal">28</span>
+                <span class="digit-name">DAYS</span>
+              </div>
+              <span class="digit-sep">:</span>
+              <div class="digit-card">
+                <span class="digit-value" id="hoursVal">14</span>
+                <span class="digit-name">HRS</span>
+              </div>
+              <span class="digit-sep">:</span>
+              <div class="digit-card">
+                <span class="digit-value" id="minutesVal">42</span>
+                <span class="digit-name">MINS</span>
+              </div>
+              <span class="digit-sep">:</span>
+              <div class="digit-card">
+                <span class="digit-value" id="secondsVal">19</span>
+                <span class="digit-name">SECS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#register" class="btn-hero-primary">
+              <span class="btn-icon">🎟️</span>
+              <span class="btn-label">CLAIM YOUR SPIDER-PASS</span>
+              <span class="btn-sub-label">FREE ADMISSION // INSTANT ID</span>
+            </a>
+            <a href="#tracks" class="btn-hero-secondary">
+              <span class="btn-label">EXPLORE TRACKS</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+          </div>
+
+          <div class="hero-multiverse-stats">
+            <div class="stat-pill">
+              <span class="stat-num">₹75,000+</span>
+              <span class="stat-label">Prize Pool</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Spider Tracks</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">1,200+</span>
+              <span class="stat-label">Multiverse Coders</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">24 HRS</span>
+              <span class="stat-label">Action</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual / Comic Poster Showcase -->
+        <div class="hero-poster-column">
+          <div class="comic-card-stack">
+            <div class="comic-speech-bubble bubble-top">
+              <span>"CAN ANYONE WEAR THE MASK?"</span>
+              <span class="bubble-tail"></span>
+            </div>
+
+            <div class="poster-frame-outer">
+              <div class="poster-corner-tape tl"></div>
+              <div class="poster-corner-tape tr"></div>
+              <div class="poster-corner-tape bl"></div>
+              <div class="poster-corner-tape br"></div>
+              <div class="poster-inner">
+                <img src="assets/spiderverse-hero.jpg" alt="Spider-Verse Miles Morales Aarambh 4.0 Poster" class="poster-img" id="heroPosterImg" onerror="this.src='assets/banner-aarambh.jpg'">
+                <div class="poster-overlay-gradient"></div>
+                <div class="poster-caption-tag">
+                  <span class="caption-edition">VOL. IV // ISSUE #001</span>
+                  <span class="caption-title">EARTH-CODEV INVASION</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comic-speech-bubble bubble-bottom">
+              <span>"THAT'S ALL IT IS, MILES. A LEAP OF FAITH!"</span>
+              <span class="bubble-tail-bottom"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. ABOUT / THE VERSE SECTION (SLANTED PANELS)
+         ======================================================== -->
+    <section class="verse-about-section" id="about">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="comic-sticker-badge">DIMENSION LOG // ARCHIVE</div>
+          <h2 class="section-heading glitch" data-text="WHAT IS AARAMBH 4.0?">
+            WHAT IS <span class="red-highlight">AARAMBH 4.0?</span>
+          </h2>
+          <p class="section-description">
+            Born from the coding underworld of <strong>Codev</strong>, Aarambh 4.0 is not your standard campus fest. It's a high-voltage dimensional nexus where developers, designers, hackers, and creators take their own Leap of Faith.
+          </p>
+        </div>
+
+        <!-- Slanted Comic Panels Collage (Inspired by WhatsApp Reference Image 1) -->
+        <div class="comic-panels-collage">
+          <div class="panel-card panel-1">
+            <div class="panel-header">
+              <span class="panel-num">PANEL 01</span>
+              <span class="panel-title">THE CATALYST</span>
+            </div>
+            <div class="panel-img-box">
+              <img src="assets/poster-arms-crossed.jpg" alt="Spider-Man Crossed Arms" class="panel-img">
+            </div>
+            <div class="panel-body">
+              <h3>24-Hour Crucible</h3>
+              <p>Turn radical ideas into production prototypes before the dimensional stabilizer hits zero.</p>
+            </div>
+          </div>
+
+          <div class="panel-card panel-2 accent-panel">
+            <div class="panel-header">
+              <span class="panel-num">PANEL 02</span>
+              <span class="panel-title">THE MOTTO</span>
+            </div>
+            <div class="panel-body quote-box">
+              <span class="big-comic-quote">“</span>
+              <blockquote class="comic-quote-text">
+                "NO ONE CAN WIN EVERY BATTLE, BUT NO HERO SHOULD EVER GIVE UP WITHOUT A STRUGGLE."
+              </blockquote>
+              <div class="panel-badge-row">
+                <span class="badge-tag">#CODEV</span>
+                <span class="badge-tag">#AARAMBH4</span>
+                <span class="badge-tag">#SPIDERVERSE</span>
+              </div>
+            </div>
+            <div class="panel-img-box quote-img">
+              <img src="assets/poster-quote.jpg" alt="Spider-Man Quote" class="panel-img">
+            </div>
+          </div>
+
+          <div class="panel-card panel-3">
+            <div class="panel-header">
+              <span class="panel-num">PANEL 03</span>
+              <span class="panel-title">THE COMMUNITY</span>
+            </div>
+            <div class="panel-img-box">
+              <img src="assets/collage-fit.jpg" alt="Spider-Verse Collage" class="panel-img">
+            </div>
+            <div class="panel-body">
+              <h3>Unite The Multiverse</h3>
+              <p>Network with elite student innovators, industry tech mentors, and leading startup founders.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. MEET THE SPIDERS / EVENT TRACKS SECTION
+            (Recreated faithfully from User's Reference WhatsApp Image)
+         ======================================================== -->
+    <section class="spiders-tracks-section" id="tracks">
+      <div class="tracks-circuit-bg"></div>
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="comic-sticker-badge">CHOOSE YOUR IDENTITY</div>
+          <h2 class="section-heading glitch" data-text="MEET THE SPIDERS // EVENT TRACKS">
+            MEET THE SPIDERS <span class="cyan-highlight">// TRACKS</span>
+          </h2>
+          <p class="section-description">
+            Six distinct Spider personas, six intense battlegrounds. Pick your track and unleash your superpowers.
+          </p>
+        </div>
+
+        <!-- Main Interactive Track Showcase inspired by Reference UI -->
+        <div class="spider-showcase-container" id="spiderShowcase">
+          <!-- Active Spider Card Frame -->
+          <div class="spider-stage-card" id="spiderStageCard">
+            
+            <!-- Left/Top: Character Visual & Comic Name Badge -->
+            <div class="stage-left">
+              <!-- Iconic "Hello My Name Is" Sticker Tag from reference -->
+              <div class="hello-name-tag" id="stageNameTag">
+                <div class="hello-header">
+                  <span>HELLO</span>
+                  <span class="hello-sub">MY NAME IS</span>
+                </div>
+                <div class="hello-name-body" id="stageHeroName">
+                  Miles Morales
+                </div>
+              </div>
+
+              <!-- Spider Character Badge / Avatar -->
+              <div class="stage-avatar-wrapper">
+                <div class="stage-spider-avatar" id="stageAvatarDisplay">
+                  <span class="avatar-large-icon" id="stageAvatarIcon">🕷️</span>
+                </div>
+                <div class="stage-dimension-pill" id="stageDimensionPill">EARTH-1610</div>
+              </div>
+            </div>
+
+            <!-- Right/Bottom: Track Info & Action -->
+            <div class="stage-right">
+              <div class="track-code-bar">
+                <span class="track-id" id="stageTrackId">TRACK // 01</span>
+                <span class="track-status">STATUS: OPEN FOR REGISTRATION</span>
+              </div>
+
+              <h3 class="track-display-title" id="stageTrackTitle">WEB-WEAVER HACKATHON</h3>
+              <div class="track-sub-banner" id="stageTrackSub">24-HR FLAGSHIP MULTIVERSE HACKATHON</div>
+
+              <p class="track-display-desc" id="stageTrackDesc">
+                Build groundbreaking full-stack web, mobile, or decentralized applications that solve real-world problems. Harness APIs, AI models, and cloud services to spin webs of digital innovation.
+              </p>
+
+              <!-- Track Quick Specs -->
+              <div class="track-specs-grid">
+                <div class="spec-card">
+                  <span class="spec-label">TEAM SIZE</span>
+                  <span class="spec-value" id="stageTeamSize">1 - 4 Members</span>
+                </div>
+                <div class="spec-card">
+                  <span class="spec-label">TRACK BOUNTY</span>
+                  <span class="spec-value highlight-gold" id="stageTrackPrize">₹30,000</span>
+                </div>
+                <div class="spec-card">
+                  <span class="spec-label">SUPERPOWER</span>
+                  <span class="spec-value" id="stageSuperpower">Venom Strike (Fast Execution)</span>
+                </div>
+                <div class="spec-card">
+                  <span class="spec-label">TECH FOCUS</span>
+                  <span class="spec-value" id="stageTechFocus">Web3 / Next.js / Cloud / AI</span>
+                </div>
+              </div>
+
+              <div class="stage-action-bar">
+                <button class="btn-stage-register" id="stageRegisterBtn">
+                  <span>REGISTER FOR THIS TRACK</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn-stage-rules" id="stageRulesBtn">
+                  <i class="fa-solid fa-file-lines"></i> TRACK RULES & RUBRIC
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Spider Switcher Tabs (Replicating reference buttons bar) -->
+          <div class="spiders-selector-bar" id="spiderSelectorBar" role="tablist">
+            <button class="spider-tab-btn active" data-spider="miles" role="tab">
+              <span class="tab-emoji">🕸️</span>
+              <span class="tab-label">MILES MORALES</span>
+              <span class="tab-track">WEB-WEAVER</span>
+            </button>
+            <button class="spider-tab-btn" data-spider="peter" role="tab">
+              <span class="tab-emoji">💻</span>
+              <span class="tab-label">PETER PARKER</span>
+              <span class="tab-track">SPIDER-SENSE (DSA)</span>
+            </button>
+            <button class="spider-tab-btn" data-spider="gwen" role="tab">
+              <span class="tab-emoji">🎨</span>
+              <span class="tab-label">GWEN STACY</span>
+              <span class="tab-track">DESIGN-VERSE</span>
+            </button>
+            <button class="spider-tab-btn" data-spider="noir" role="tab">
+              <span class="tab-emoji">🕵️</span>
+              <span class="tab-label">SPIDER-NOIR</span>
+              <span class="tab-track">BUG HUNTER (CTF)</span>
+            </button>
+            <button class="spider-tab-btn" data-spider="peni" role="tab">
+              <span class="tab-emoji">🤖</span>
+              <span class="tab-label">PENI PARKER</span>
+              <span class="tab-track">MULTIVERSE AI</span>
+            </button>
+            <button class="spider-tab-btn" data-spider="ham" role="tab">
+              <span class="tab-emoji">🐷</span>
+              <span class="tab-label">SPIDER-HAM</span>
+              <span class="tab-track">ROBO-STRIKE (IOT)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. TIMELINE & SCHEDULE SECTION
+         ======================================================== -->
+    <section class="schedule-section" id="schedule">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="comic-sticker-badge">MISSION CHRONOLOGY</div>
+          <h2 class="section-heading glitch" data-text="AARAMBH 4.0 TIMELINE">
+            EVENT <span class="red-highlight">TIMELINE</span>
+          </h2>
+          <p class="section-description">
+            48 hours of coordinated multiverse activities. Make sure you don't miss key warp gates.
+          </p>
+        </div>
+
+        <div class="schedule-day-toggle">
+          <button class="day-btn active" id="btnDay1">DAY 1 // OCT 15 (THE INVASION)</button>
+          <button class="day-btn" id="btnDay2">DAY 2 // OCT 16 (THE SHOWDOWN)</button>
+        </div>
+
+        <!-- Day 1 Schedule -->
+        <div class="timeline-container active" id="day1Timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">09:00 AM</div>
+            <div class="timeline-node"><span class="node-spider">🕸️</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">CHECK-IN</span>
+              <h3>Multiverse Gates Open & Badge Claim</h3>
+              <p>Arrive at the arena or log into the portal. Receive your physical Spider-Pass, swag kit, and dimension badge.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">10:30 AM</div>
+            <div class="timeline-node"><span class="node-spider">⚡</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">CEREMONY</span>
+              <h3>Opening Keynote & The Leap of Faith Challenge</h3>
+              <p>Keynote speech by industry leaders from Codev. Problem statements and track secret prompts revealed!</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">11:30 AM</div>
+            <div class="timeline-node"><span class="node-spider">🚀</span></div>
+            <div class="timeline-card highlight-card">
+              <span class="card-track-badge">HACKATHON START</span>
+              <h3>Hacking & Coding Sprint Commences</h3>
+              <p>Web-Weaver hackathon, AI sprint, and Robo-Strike labs kick off officially. Mentors begin table rounds.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">03:00 PM</div>
+            <div class="timeline-node"><span class="node-spider">🕵️</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">BUG HUNTER CTF</span>
+              <h3>Spider-Noir CTF Flag Capture Arena</h3>
+              <p>Penetration testers and ethical hackers compete in an intense 3-hour capture the flag battleground.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">11:59 PM</div>
+            <div class="timeline-node"><span class="node-spider">🍕</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">AFTER-HOURS</span>
+              <h3>Midnight Pizza, Energy Drinks & Spider-Trivia</h3>
+              <p>Late night refueling session with mini-games, swag giveaways, and lightning demos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 Schedule -->
+        <div class="timeline-container" id="day2Timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">08:00 AM</div>
+            <div class="timeline-node"><span class="node-spider">☕</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">BREAKFAST</span>
+              <h3>Morning Dimension Reboot & Checkpoint 2</h3>
+              <p>Final mentoring round and preliminary code reviews with judges.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">11:30 AM</div>
+            <div class="timeline-node"><span class="node-spider">🛑</span></div>
+            <div class="timeline-card highlight-card">
+              <span class="card-track-badge">DEADLINE</span>
+              <h3>Code Freeze & Project Submission</h3>
+              <p>Repo commits locked. Final demo slides and video walk-throughs submitted to the portal.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">01:00 PM</div>
+            <div class="timeline-node"><span class="node-spider">🎤</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">PITCH STAGE</span>
+              <h3>Top 10 Grand Pitches to Multiverse Jury</h3>
+              <p>Shortlisted teams present on the main stage in front of venture capitalists and Codev executives.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-time">04:30 PM</div>
+            <div class="timeline-node"><span class="node-spider">🏆</span></div>
+            <div class="timeline-card">
+              <span class="card-track-badge">VALEDICTION</span>
+              <h3>Prize Distribution & Multiverse Celebration</h3>
+              <p>Awarding ₹75,000+ bounties, swag boxes, internship offers, and the grand Aarambh 4.0 trophy!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. BOUNTY & PRIZES SECTION
+         ======================================================== -->
+    <section class="bounty-section" id="prizes">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="comic-sticker-badge">MULTIVERSE REWARDS</div>
+          <h2 class="section-heading glitch" data-text="PRIZES & BOUNTY">
+            PRIZES & <span class="gold-highlight">BOUNTY</span>
+          </h2>
+          <p class="section-description">
+            Top performers will be recognized with cash prizes, verified credentials, and high-impact industry perks.
+          </p>
+        </div>
+
+        <div class="prizes-grid">
+          <!-- 1st Place / Miles Grand Champion -->
+          <div class="prize-card grand-card">
+            <div class="prize-ribbon">GRAND CHAMPION</div>
+            <div class="prize-spider-icon">👑</div>
+            <div class="prize-amount">₹35,000</div>
+            <h3 class="prize-title">Multiverse Grand Victor</h3>
+            <ul class="prize-perks-list">
+              <li><i class="fa-solid fa-check"></i> ₹35,000 Direct Cash Bounty</li>
+              <li><i class="fa-solid fa-check"></i> Exclusive Aarambh 4.0 Champion Trophy</li>
+              <li><i class="fa-solid fa-check"></i> Direct Interview Fast-Track with Codev</li>
+              <li><i class="fa-solid fa-check"></i> Premium Spider-Verse Swag Armor Kit</li>
+              <li><i class="fa-solid fa-check"></i> Cloud Credits ($1,000+ value)</li>
+            </ul>
+          </div>
+
+          <!-- 2nd Place / Spider-Gwen Runner Up -->
+          <div class="prize-card runner-card">
+            <div class="prize-ribbon">FIRST RUNNER-UP</div>
+            <div class="prize-spider-icon">🥈</div>
+            <div class="prize-amount">₹20,000</div>
+            <h3 class="prize-title">Multiverse Contender</h3>
+            <ul class="prize-perks-list">
+              <li><i class="fa-solid fa-check"></i> ₹20,000 Direct Cash Bounty</li>
+              <li><i class="fa-solid fa-check"></i> Silver Runner-Up Trophy & Medals</li>
+              <li><i class="fa-solid fa-check"></i> Tech Internship Opportunities</li>
+              <li><i class="fa-solid fa-check"></i> Spider-Verse Merchandise Kit</li>
+              <li><i class="fa-solid fa-check"></i> Cloud Credits ($500 value)</li>
+            </ul>
+          </div>
+
+          <!-- 3rd Place / Peter B Parker Second Runner Up -->
+          <div class="prize-card bronze-card">
+            <div class="prize-ribbon">SECOND RUNNER-UP</div>
+            <div class="prize-spider-icon">🥉</div>
+            <div class="prize-amount">₹10,000</div>
+            <h3 class="prize-title">Multiverse Challenger</h3>
+            <ul class="prize-perks-list">
+              <li><i class="fa-solid fa-check"></i> ₹10,000 Direct Cash Bounty</li>
+              <li><i class="fa-solid fa-check"></i> Bronze Trophy & Certificate of Merit</li>
+              <li><i class="fa-solid fa-check"></i> Resume Referral to Partner Companies</li>
+              <li><i class="fa-solid fa-check"></i> Official Swag Pack</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Special Category Bounties -->
+        <div class="special-bounties-grid">
+          <div class="special-card">
+            <span class="special-icon">⚡</span>
+            <h4>Best All-Girls Spider Squad</h4>
+            <p class="special-reward">₹5,000 Cash + Special Mentorship</p>
+          </div>
+          <div class="special-card">
+            <span class="special-icon">🤖</span>
+            <h4>Most Innovative Multiverse AI Hack</h4>
+            <p class="special-reward">₹5,000 Cash + API Credits</p>
+          </div>
+          <div class="special-card">
+            <span class="special-icon">🎨</span>
+            <h4>Best Spider-Verse UI/UX Experience</h4>
+            <p class="special-reward">Special Swag + Design License</p>
+          </div>
+          <div class="special-card">
+            <span class="special-icon">🎁</span>
+            <h4>All Verified Participants</h4>
+            <p class="special-reward">Multiverse Certificate + Sticker Pack</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. REGISTRATION & SPIDER-PASS GENERATOR SECTION
+         ======================================================== -->
+    <section class="registration-section" id="register">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="comic-sticker-badge">AUTHORIZATION GATE</div>
+          <h2 class="section-heading glitch" data-text="REGISTER FOR AARAMBH 4.0">
+            CLAIM YOUR <span class="cyan-highlight">SPIDER-PASS</span>
+          </h2>
+          <p class="section-description">
+            Fill in your details below to generate your official Multiverse Credential. Free entry for all students!
+          </p>
+        </div>
+
+        <div class="reg-workspace-grid">
+          <!-- Left: Registration Form -->
+          <div class="reg-form-card">
+            <div class="reg-card-header">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">CODEV // REGISTRATION_PROTOCOL_v4.0</span>
+            </div>
+
+            <form id="regForm" class="spider-reg-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">FULL NAME <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="fullName" name="fullName" placeholder="e.g. Miles Morales" required>
+                  </div>
+                  <span class="error-msg" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="emailAddr">EMAIL ADDRESS <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <input type="email" id="emailAddr" name="emailAddr" placeholder="miles@earth1610.tech" required>
+                  </div>
+                  <span class="error-msg" id="emailError"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phoneNum">WHATSAPP / PHONE <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                    <input type="tel" id="phoneNum" name="phoneNum" placeholder="+91 98765 43210" required>
+                  </div>
+                  <span class="error-msg" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="collegeName">COLLEGE / INSTITUTION <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-building-columns input-icon"></i>
+                    <input type="text" id="collegeName" name="collegeName" placeholder="Brooklyn Visions Academy / College" required>
+                  </div>
+                  <span class="error-msg" id="collegeError"></span>
+                </div>
+              </div>
+
+              <!-- Persona Selector (Spider Avatar) -->
+              <div class="form-group">
+                <label>CHOOSE YOUR SPIDER PERSONA <span class="req">*</span></label>
+                <div class="persona-radio-group" id="personaRadioGroup">
+                  <label class="persona-option selected">
+                    <input type="radio" name="spiderPersona" value="Miles Morales" checked>
+                    <span class="persona-box">
+                      <span class="persona-emoji">🕷️</span>
+                      <span class="persona-text">Miles Morales</span>
+                    </span>
+                  </label>
+                  <label class="persona-option">
+                    <input type="radio" name="spiderPersona" value="Spider-Gwen">
+                    <span class="persona-box">
+                      <span class="persona-emoji">🎨</span>
+                      <span class="persona-text">Spider-Gwen</span>
+                    </span>
+                  </label>
+                  <label class="persona-option">
+                    <input type="radio" name="spiderPersona" value="Peter B. Parker">
+                    <span class="persona-box">
+                      <span class="persona-emoji">💻</span>
+                      <span class="persona-text">Peter Parker</span>
+                    </span>
+                  </label>
+                  <label class="persona-option">
+                    <input type="radio" name="spiderPersona" value="Spider-Noir">
+                    <span class="persona-box">
+                      <span class="persona-emoji">🕵️</span>
+                      <span class="persona-text">Spider-Noir</span>
+                    </span>
+                  </label>
+                  <label class="persona-option">
+                    <input type="radio" name="spiderPersona" value="Peni Parker">
+                    <span class="persona-box">
+                      <span class="persona-emoji">🤖</span>
+                      <span class="persona-text">Peni Parker</span>
+                    </span>
+                  </label>
+                  <label class="persona-option">
+                    <input type="radio" name="spiderPersona" value="Spider-Ham">
+                    <span class="persona-box">
+                      <span class="persona-emoji">🐷</span>
+                      <span class="persona-text">Spider-Ham</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="trackSelect">SELECT PRIMARY TRACK <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-code-branch input-icon"></i>
+                    <select id="trackSelect" name="trackSelect" required>
+                      <option value="Web-Weaver Hackathon">Web-Weaver (24hr Hackathon)</option>
+                      <option value="Bug Hunter CTF">Bug Hunter (Cybersecurity / CTF)</option>
+                      <option value="Multiverse AI Challenge">Multiverse AI (Machine Learning Sprint)</option>
+                      <option value="Spider-Sense DSA">Spider-Sense (Competitive DSA)</option>
+                      <option value="Design-Verse UI/UX">Design-Verse (UI/UX & Creative Tech)</option>
+                      <option value="Robo-Strike IoT">Robo-Strike (Robotics & IoT)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="teamMode">PARTICIPATION MODE <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-users input-icon"></i>
+                    <select id="teamMode" name="teamMode">
+                      <option value="Solo Spider">Solo Spider (1 Member)</option>
+                      <option value="Spider Duo">Spider Duo (2 Members)</option>
+                      <option value="Spider Squad">Spider Squad (3-4 Members)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" id="teamNameRow" style="display: none;">
+                <div class="form-group full-width">
+                  <label for="teamName">TEAM / SQUAD NAME</label>
+                  <div class="input-wrap">
+                    <i class="fa-solid fa-shield-halved input-icon"></i>
+                    <input type="text" id="teamName" name="teamName" placeholder="e.g. Web-Warriors 1610">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="githubUrl">GITHUB / PORTFOLIO / LINKEDIN (OPTIONAL)</label>
+                <div class="input-wrap">
+                  <i class="fa-brands fa-github input-icon"></i>
+                  <input type="url" id="githubUrl" name="githubUrl" placeholder="https://github.com/yourhandle">
+                </div>
+              </div>
+
+              <div class="form-checkbox-group">
+                <label class="custom-checkbox-label">
+                  <input type="checkbox" id="termsCheck" required checked>
+                  <span class="checkbox-custom"></span>
+                  <span class="terms-text">I am ready to take the Leap of Faith and agree to follow the Codev Code of Conduct.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn-submit-registration" id="btnSubmitReg">
+                <span class="btn-text">GENERATE MY SPIDER-PASS</span>
+                <i class="fa-solid fa-bolt"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Interactive Spider-Pass Hologram Preview -->
+          <div class="reg-pass-preview-column">
+            <div class="pass-preview-label">
+              <span>LIVE HOLOGRAM CREDENTIAL</span>
+              <span class="pass-live-badge">REAL-TIME PREVIEW</span>
+            </div>
+
+            <!-- The Spider-Pass Card (Designed to be saved/printed) -->
+            <div class="spider-pass-card" id="spiderPassCard">
+              <div class="pass-hologram-shimmer"></div>
+              <div class="pass-top-band">
+                <div class="pass-fest-brand">
+                  <span class="brand-spider-symbol">🕷️</span>
+                  <div>
+                    <div class="pass-fest-name">AARAMBH 4.0</div>
+                    <div class="pass-fest-org">CODEV MULTIVERSE TECH FEST</div>
+                  </div>
+                </div>
+                <div class="pass-badge-type">OFFICIAL PASS</div>
+              </div>
+
+              <div class="pass-middle-content">
+                <!-- Attendee Photo / Persona Display -->
+                <div class="pass-avatar-frame">
+                  <div class="pass-avatar-art" id="passAvatarArt">🕷️</div>
+                  <div class="pass-persona-tag" id="passPersonaTag">MILES MORALES</div>
+                </div>
+
+                <!-- Attendee Details -->
+                <div class="pass-details-block">
+                  <div class="pass-field">
+                    <span class="pass-label">ATTENDEE NAME</span>
+                    <span class="pass-value highlight-name" id="passNameVal">MILES MORALES</span>
+                  </div>
+
+                  <div class="pass-field">
+                    <span class="pass-label">INSTITUTION</span>
+                    <span class="pass-value" id="passCollegeVal">BROOKLYN VISIONS ACADEMY</span>
+                  </div>
+
+                  <div class="pass-meta-row">
+                    <div class="pass-field">
+                      <span class="pass-label">CHOSEN TRACK</span>
+                      <span class="pass-value track-badge-small" id="passTrackVal">WEB-WEAVER</span>
+                    </div>
+                    <div class="pass-field">
+                      <span class="pass-label">MODE</span>
+                      <span class="pass-value" id="passModeVal">SOLO SPIDER</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pass Footer with QR Code and Barcode -->
+              <div class="pass-bottom-band">
+                <div class="pass-qr-box" id="passQrCode" title="Scan to verify entry">
+                  <!-- QR Code will be rendered dynamically via JS -->
+                </div>
+                <div class="pass-barcode-group">
+                  <div class="pass-id-text">
+                    <span class="id-label">PASS ID:</span>
+                    <span class="id-code" id="passIdVal">CODEV-SP4-8924</span>
+                  </div>
+                  <div class="comic-barcode-lines">
+                    <span>||||||| | ||||| |||| |||||| |||||||| |||| | ||||||||</span>
+                  </div>
+                  <div class="pass-valid-text">OCTOBER 15-16, 2026 // ADMIT ONE</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pass Actions -->
+            <div class="pass-action-buttons">
+              <button class="btn-download-pass" id="btnDownloadPass">
+                <i class="fa-solid fa-download"></i> DOWNLOAD PASS (PNG)
+              </button>
+              <button class="btn-print-pass" id="btnPrintPass">
+                <i class="fa-solid fa-print"></i> PRINT PASS
+              </button>
+            </div>
+            <p class="pass-saved-hint" id="passSavedHint">
+              <i class="fa-solid fa-circle-check"></i> Automatically saved to this device's Spider-Cache!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         9. MULTIVERSE INTEL / FAQ SECTION
+         ======================================================== -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-title-wrap text-center">
+          <div class="comic-sticker-badge">CLEARANCE LEVEL 1</div>
+          <h2 class="section-heading glitch" data-text="FREQUENTLY ASKED QUESTIONS">
+            MULTIVERSE <span class="cyan-highlight">INTEL (FAQ)</span>
+          </h2>
+          <p class="section-description">Got queries? Here is everything you need to know before taking the leap.</p>
+        </div>
+
+        <div class="faq-accordion-list">
+          <div class="faq-item active">
+            <button class="faq-question">
+              <span>Is there any registration fee for Aarambh 4.0?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Zero rupees! Aarambh 4.0 is 100% free for all students, hackers, and creators. All selected participants will get free entry, swag boxes, food, and high-speed Wi-Fi during the fest.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can beginners participate in the tracks?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely! Like Peter Parker told Miles: "Anyone can wear the mask." We have dedicated beginner mentor hours, beginner-friendly tracks (like Spider-Sense DSA and Design-Verse), and a special ₹10,000 bounty for Best Beginner Hack.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I participate solo, or do I need a team?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>You can participate solo or in teams of up to 4 members. If you don't have a squad yet, you can register solo and team up with other Spiders on our official Discord server before the event starts.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Is Aarambh 4.0 in-person or hybrid?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Aarambh 4.0 features a hybrid setup! You can either join us at the main campus arena or submit and pitch remotely through our live multiverse streaming platform.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What do I need to bring to the event?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Bring your student ID card, your digital or printed Spider-Pass, your laptop & charger, and your most ambitious ideas. Power strips and refreshments will be provided on-site!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       10. SPIDER FOOTER
+       ======================================================== -->
+  <footer class="spider-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand-text-group">
+          <span class="brand-title">AARAMBH <span class="version-tag">4.0</span></span>
+          <span class="brand-sub">ORGANIZED WITH ❤️ BY CODEV</span>
+        </div>
+        <p class="footer-desc">
+          Inspiring the next generation of builders across the multiverse. Connect, hack, design, and take your Leap of Faith.
+        </p>
+        <div class="footer-social-links">
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>NAVIGATION</h4>
+        <ul>
+          <li><a href="#hero">Multiverse Portal</a></li>
+          <li><a href="#about">The Verse</a></li>
+          <li><a href="#tracks">Spider Tracks</a></li>
+          <li><a href="#schedule">Chronology</a></li>
+          <li><a href="#prizes">Bounties</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>COMMUNITY</h4>
+        <ul>
+          <li><a href="#register">Claim Spider-Pass</a></li>
+          <li><a href="#faq">Code of Conduct</a></li>
+          <li><a href="#">Sponsorship Deck</a></li>
+          <li><a href="#">Join Codev Club</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-easter-egg-col">
+        <div class="spider-sense-easter-box" id="spiderSenseEasterBox">
+          <div class="easter-title">⚡ SPIDER-SENSE TEST</div>
+          <p>Click below to test your reflexes and trigger the multiverse web splat!</p>
+          <button class="btn-thwip-test" id="btnThwipTest">THWIP! 🕸️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-line">
+      <div class="container bottom-flex">
+        <span>© 2026 Codev. Aarambh 4.0 Tech Fest. All rights reserved.</span>
+        <span>Made for Earth-1610 and all dimensions beyond.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click Decal Container for "THWIP!" action lines -->
+  <div id="comicDecalContainer" class="comic-decal-layer" aria-hidden="true"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
